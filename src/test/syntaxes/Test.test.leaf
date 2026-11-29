@@ -26,7 +26,7 @@
             #endfor
 
         #elseif(contains(users, loggedIn)):
-#comment:                                 ^ meta.tag.leaf
+#comment:                                 ^ meta.tag.leaf.parameterized
 #endcomment
             <p>Welcome back, #(loggedIn.name)!</p>
 #comment:                                   ^ punctuation.definition.parameters.end.leaf
