@@ -172,6 +172,11 @@
         }
       }
     ],
+    "configurationDefaults": {
+      "emmet.includeLanguages": {
+        "leaf": "html"
+      }
+    },
     "viewsWelcome": [
       {
         "view": "explorer",
