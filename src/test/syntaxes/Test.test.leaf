@@ -16,7 +16,7 @@
         #endcomment
 
         #if(count(users) > 0):
-#comment:  ^ punctuation.definition.arguments.begin.leaf
+#comment:  ^ punctuation.definition.parameters.begin.leaf
 #endcomment
 
             #for(user in users):
@@ -26,10 +26,10 @@
             #endfor
 
         #elseif(contains(users, loggedIn)):
-#comment:                                 ^ meta.embedded.tag.leaf
+#comment:                                 ^ meta.tag.leaf
 #endcomment
             <p>Welcome back, #(loggedIn.name)!</p>
-#comment:                                   ^ punctuation.definition.arguments.end.leaf
+#comment:                                   ^ punctuation.definition.parameters.end.leaf
 #endcomment
         #elseif(title == "Welcome"):
             <p>Welcome to our website!</p>

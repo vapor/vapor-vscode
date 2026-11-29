@@ -75,7 +75,8 @@
         "scopeName": "text.html.leaf",
         "path": "./syntaxes/leaf.tmLanguage.json",
         "embeddedLanguages": {
-          "meta.embedded.block.html": "html"
+          "meta.embedded.block.html": "html",
+          "meta.tag.leaf": "leaf"
         }
       }
     ],
