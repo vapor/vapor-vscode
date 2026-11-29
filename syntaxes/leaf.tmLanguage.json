@@ -8,7 +8,7 @@
         { "include": "#embedded" }
     ],
     "injections": {
-        "L:meta.embedded.block.html, L:text.html.basic": {
+        "L:meta.embedded.block.html - (comment.block.leaf), L:text.html.basic - (comment.block.leaf)": {
             "patterns": [
                 { "include": "#comments" },
                 { "include": "#tags" }
