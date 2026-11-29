@@ -3,46 +3,86 @@
     "name": "Leaf",
     "scopeName": "text.html.leaf",
     "patterns": [
+        { "include": "#comments" },
         { "include": "#tags" },
-        { "include": "text.html.basic" }
+        { "include": "#embedded" }
     ],
+    "injections": {
+        "L:meta.embedded.block.html - (comment.block.leaf), L:text.html.basic - (comment.block.leaf)": {
+            "patterns": [
+                { "include": "#comments" },
+                { "include": "#tags" }
+            ]
+        }
+    },
     "repository": {
+        "embedded": {
+            "name": "meta.embedded.block.html",
+            "begin": "(?!#)",
+            "end": "(?=#)",
+            "patterns": [
+                { "include": "text.html.basic" }
+            ]
+        },
+        "comments": {
+            "patterns": [
+                {
+                    "name": "comment.inline.leaf",
+                    "match": "(#comment:).*(#endcomment)\\b",
+                    "captures": {
+                        "1": { "name": "punctuation.definition.comment.leaf" },
+                        "2": { "name": "punctuation.definition.comment.leaf" }
+                    }
+                },
+                {
+                    "name": "comment.block.leaf",
+                    "begin": "#comment:",
+                    "beginCaptures": {
+                        "0": { "name": "punctuation.definition.comment.leaf" }
+                    },
+                    "end": "#endcomment\\b",
+                    "endCaptures": {
+                        "0": { "name": "punctuation.definition.comment.leaf" }
+                    }
+                }
+            ]
+        },
         "tags": {
             "patterns": [
                 {
-                    "name": "meta.embedded.tag.leaf.for",
+                    "name": "meta.tag.leaf.for",
                     "begin": "(#)(for)(?:(\\())",
                     "beginCaptures": {
                         "1": { "name": "keyword.control.leaf" },
                         "2": { "name": "entity.name.tag.leaf.for" },
-                        "3": { "name": "punctuation.definition.arguments.begin.leaf" }
+                        "3": { "name": "punctuation.definition.parameters.begin.leaf" }
                     },
                     "end": "(\\)):",
                     "endCaptures": {
-                        "1": { "name": "punctuation.definition.arguments.end.leaf" }
+                        "1": { "name": "punctuation.definition.parameters.end.leaf" }
                     },
                     "patterns": [
                         { "include": "#for-inner-params" }
                     ]
                 },
                 {
-                    "name": "meta.embedded.tag.leaf",
+                    "name": "meta.tag.leaf.parameterized",
                     "begin": "(#)(?=[\\w(])(?!for\\b)(\\w+)?(?:(\\())",
                     "beginCaptures": {
                         "1": { "name": "keyword.control.leaf" },
                         "2": { "name": "entity.name.tag.leaf" },
-                        "3": { "name": "punctuation.definition.arguments.begin.leaf" }
+                        "3": { "name": "punctuation.definition.parameters.begin.leaf" }
                     },
                     "end": "(\\)):?",
                     "endCaptures": {
-                        "1": { "name": "punctuation.definition.arguments.end.leaf" }
+                        "1": { "name": "punctuation.definition.parameters.end.leaf" }
                     },
                     "patterns": [
                         { "include": "#inner-params" }
                     ]
                 },
 				{
-                    "name": "meta.embedded.tag.leaf.simple",
+                    "name": "meta.tag.leaf.simple",
                     "match": "(#)([A-Za-z_]\\w*)(?!\\()(?=$|\\b|:)(:)?",
                     "captures": {
                         "1": { "name": "keyword.control.leaf" },
@@ -69,15 +109,15 @@
         "inner-params-common": {
             "patterns": [
                 {
-                    "name": "meta.embedded.tag.leaf.nested",
+                    "name": "meta.tag.leaf.nested",
                     "begin": "\\b([a-zA-Z][\\w]*)(\\()",
                     "beginCaptures": {
                         "1": { "name": "entity.name.tag.leaf" },
-                        "2": { "name": "punctuation.definition.arguments.begin.leaf" }
+                        "2": { "name": "punctuation.definition.parameters.begin.leaf" }
                     },
                     "end": "(\\))",
                     "endCaptures": {
-                        "1": { "name": "punctuation.definition.arguments.end.leaf" }
+                        "1": { "name": "punctuation.definition.parameters.end.leaf" }
                     },
                     "patterns": [
                         { "include": "#inner-params" }
@@ -88,21 +128,12 @@
                     "match": "\"(?:\\\\.|[^\"\\\\])*\""
                 },
                 {
-                    "name": "meta.embedded.definition.function.body.leaf",
+                    "name": "meta.definition.function.body.leaf",
                     "match": "\\."
                 },
                 {
                     "name": "variable.leaf",
                     "match": "\\b[A-Za-z0-9_$][\\w$]*\\b"
-                }
-            ]
-        }
-    },
-    "injections": {
-        "L:text.html.leaf": {
-            "patterns": [
-                {
-                    "include": "#tags"
                 }
             ]
         }
