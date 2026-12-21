@@ -39,8 +39,8 @@
 #endextend
 
 <ul>
- #for(index, planet in planets):
-#comment: ^ variable.leaf
+#for(index, planet in planets):
+#comment: ^ ! variable.leaf
 #endcomment
     <li>#(index + 1) #(planet)</li>
     #for(subIndex, moon in moons):
