@@ -50,3 +50,33 @@
     #endfor
 #endfor
 </ul>
+
+    <p style="color: #customColor(user.color, customTag(), "Light");">
+#comment:                        ^    ^     ^           ^^        ^ meta.embedded.inline.leaf meta.tag.leaf.parameterized
+#comment:                        ^ punctuation.definition.parameters.begin.leaf
+#comment:                             ^ meta.definition.function.body.leaf
+#comment:                                   ^ punctuation.separator.parameters.leaf
+#comment:                                              ^^ meta.tag.leaf.nested
+#comment:                                                ^ punctuation.separator.parameters.leaf
+#comment:                                                  ^^^^^^^ string.quoted.double.leaf.inner
+#comment:                                                         ^ punctuation.definition.parameters.end.leaf
+#comment:                                                          ^ string.quoted.double.html ! meta.embedded.inline.leaf
+#endcomment
+    </p>
+
+    <p class="before #customColor(user.color, customTag()) after">
+#comment:                        ^    ^     ^ meta.embedded.inline.leaf meta.tag.leaf.parameterized
+#endcomment
+    </p>
+
+    #customColor(user.color, customTag())
+#comment:       ^    ^     ^ meta.embedded.inline.leaf meta.tag.leaf.parameterized
+#endcomment
+
+    <div class="#if(user):x#else:y#endif">
+#comment:                  ^      ^ meta.embedded.inline.leaf meta.tag.leaf.simple
+#endcomment
+    <div data-items="#for(item in items):x#endfor">
+#comment:            ^         ^^ meta.embedded.inline.leaf meta.tag.leaf.for
+#comment:                                 ^ meta.embedded.inline.leaf meta.tag.leaf.simple
+#endcomment

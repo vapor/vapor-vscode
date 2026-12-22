@@ -12,9 +12,9 @@ You can also use this extension when running VS Code in the browser to have Leaf
 
 *   🍃 Language support and formatter for the Leaf templating language
 
-    <img src="https://raw.githubusercontent.com/vapor/vapor-vscode/main/images/leafHighlighting.png" width="630" height="430">
+    <img src="https://raw.githubusercontent.com/vapor/vapor-vscode/main/images/leafHighlighting.png" width="700" height="616">
 
-    <img src="https://raw.githubusercontent.com/vapor/vapor-vscode/main/images/leafFormatting.gif" width="630" height="430">
+    <img src="https://raw.githubusercontent.com/vapor/vapor-vscode/main/images/leafFormatting.gif" width="700" height="616">
 
 *   ✏️ Code snippets for common Vapor, Fluent, and Leaf code patterns
 

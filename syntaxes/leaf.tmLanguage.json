@@ -50,7 +50,7 @@
         "tags": {
             "patterns": [
                 {
-                    "name": "meta.tag.leaf.for",
+                    "name": "meta.embedded.inline.leaf meta.tag.leaf.for",
                     "begin": "(#)(for)(?:(\\())",
                     "beginCaptures": {
                         "1": { "name": "keyword.control.leaf" },
@@ -66,7 +66,7 @@
                     ]
                 },
                 {
-                    "name": "meta.tag.leaf.parameterized",
+                    "name": "meta.embedded.inline.leaf meta.tag.leaf.parameterized",
                     "begin": "(#)(?=[\\w(])(?!for\\b)(\\w+)?(?:(\\())",
                     "beginCaptures": {
                         "1": { "name": "keyword.control.leaf" },
@@ -82,7 +82,7 @@
                     ]
                 },
 				{
-                    "name": "meta.tag.leaf.simple",
+                    "name": "meta.embedded.inline.leaf meta.tag.leaf.simple",
                     "match": "(#)([A-Za-z_]\\w*)(?!\\()(?=$|\\b|:)(:)?",
                     "captures": {
                         "1": { "name": "keyword.control.leaf" },
@@ -130,6 +130,10 @@
                 {
                     "name": "meta.definition.function.body.leaf",
                     "match": "\\."
+                },
+                {
+                    "name": "punctuation.separator.parameters.leaf",
+                    "match": ","
                 },
                 {
                     "name": "variable.leaf",
